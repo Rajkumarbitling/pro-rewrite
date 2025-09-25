@@ -1,0 +1,155 @@
+:root {
+  --bg: #0b0f14;
+  --panel: #0f1720;
+  --text: #e5eef7;
+  --muted: #9aa6b2;
+  --primary: #3b82f6;
+  --primary-600: #2563eb;
+  --ring: rgba(59, 130, 246, 0.5);
+  --border: #1f2a37;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7fafc;
+    --panel: #ffffff;
+    --text: #0b1220;
+    --muted: #4b5563;
+    --primary: #2563eb;
+    --primary-600: #1d4ed8;
+    --ring: rgba(37, 99, 235, 0.35);
+    --border: #e5e7eb;
+  }
+}
+
+html, body {
+  background: var(--bg);
+}
+
+main {
+  color: var(--text);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  min-width: 350px; /* Set a minimum width for the popup */
+  max-width: 400px; /* Set a maximum width for the popup */
+}
+
+main > header h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Header layout */
+main > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.header-title {
+  margin: 0;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.status-ok { background: #16a34a; }
+.status-bad { background: #dc2626; }
+.status-unknown { background: #9ca3af; }
+
+textarea, input[type="text"], input[type="url"] {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+  box-sizing: border-box;
+  resize: vertical; /* Allow only vertical resizing */
+  max-width: 100%;
+  overflow-y: auto; /* Add scrollbar when content overflows */
+  word-wrap: break-word; /* Ensure long words wrap */
+}
+
+.field {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* Ensure all elements use border-box sizing */
+* {
+  box-sizing: border-box;
+}
+
+textarea:focus, input[type="text"]:focus, input[type="url"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.label-output {
+  margin-top: 12px;
+  display: block;
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+button:hover { background: var(--primary-600); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+code {
+  background: var(--panel);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.subtle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.subtle-footnote {
+  margin-top: 8px;
+}
+
+.error {
+  color: #ef4444;
+  margin-top: 8px;
+}
